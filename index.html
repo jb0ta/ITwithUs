@@ -342,9 +342,26 @@ footer{background:var(--surf);border-top:1px solid var(--border);padding:36px 48
 .proof-copy em{font-style:italic;color:var(--ink)}
 
 /* FLOAT WA */
-.wafl{position:fixed;bottom:26px;right:26px;z-index:600;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.32);opacity:0;animation:waflAppear .4s ease 1s forwards, bob 4s ease-in-out 1.4s infinite}
+/* Site chat: green bubble (bob + pulsing glow) opening the n8n chat panel */
+.wafl{position:fixed;bottom:26px;right:26px;z-index:800;width:50px;height:50px;padding:0;border:none;cursor:pointer;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.32);opacity:0;animation:waflAppear .4s ease 1s forwards, bob 4s ease-in-out 1.4s infinite}
+.wafl::before{content:'';position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;opacity:0;animation:waflGlow 2.8s ease-out 1.4s infinite}
 .wafl:hover{transform:scale(1.12)!important;box-shadow:0 8px 26px rgba(37,211,102,.5);animation:none;opacity:1}
+.wafl:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wafl[aria-expanded="true"]{display:none}
 @keyframes waflAppear{to{opacity:1}}
+@keyframes waflGlow{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(1.85);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wafl{animation:none;opacity:1}.wafl::before{animation:none;opacity:0}.wafl:hover{transform:none!important}}
+#itw-chat-panel{position:fixed;right:26px;bottom:26px;z-index:801;width:min(400px,calc(100vw - 52px));height:min(620px,calc(100dvh - 52px));display:flex;flex-direction:column;background:var(--surf);border:1px solid rgba(28,43,58,.12);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 50px rgba(28,43,58,.28)}
+#itw-chat-panel[hidden]{display:none}
+#itw-chat-body{flex:1;min-height:0}
+#itw-chat-close{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border:none;border-radius:50%;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#itw-chat-close:hover{background:rgba(255,255,255,.14)}
+#itw-chat-close:focus-visible{outline:2px solid #25D366}
+.itw-chat-wa{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;background:#fff;border-top:1px solid rgba(28,43,58,.1);font-size:13.5px;color:var(--ink);text-decoration:none;font-weight:500}
+.itw-chat-wa:hover{background:#F0FBF4}
+.itw-chat-wa svg{flex:none}
+.itw-chat-err{padding:64px 22px 16px;color:var(--ink);font-size:15px}
+#itw-chat-panel{--chat--color--primary:#1C2B3A;--chat--color--primary-shade-50:#14202C;--chat--color--primary--shade-100:#14202C;--chat--color--secondary:#25D366;--chat--color-secondary-shade-50:#1EB858;--chat--color-light:#FAF7F2;--chat--color-light-shade-50:#EDE6DA;--chat--color-dark:#1C2B3A;--chat--font-family:'DM Sans',system-ui,sans-serif;--chat--border-radius:10px;--chat--header--background:#1C2B3A;--chat--header--color:#FAF7F2;--chat--header--padding:16px 52px 16px 18px;--chat--heading--font-size:19px;--chat--subtitle--font-size:13px;--chat--subtitle--line-height:1.4;--chat--message--font-size:14.5px;--chat--message--padding:10px 13px;--chat--message--bot--background:#fff;--chat--message--bot--color:#1C2B3A;--chat--message--bot--border:1px solid #EDE6DA;--chat--message--user--background:#1C2B3A;--chat--message--user--color:#fff}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
 /* REVEAL ANIMATIONS */
@@ -498,6 +515,7 @@ html.pt-pre span[data-lang="pt"]{display:inline}
 
   /* Float WA */
   .wafl{bottom:20px;right:18px;width:46px;height:46px;display:flex}
+  #itw-chat-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}
 }
 
 /* ── SMALL MOBILE ── */
@@ -527,10 +545,20 @@ html.pt-pre span[data-lang="pt"]{display:inline}
   </div>
 </div>
 
-<!-- FLOAT WA -->
-<a href="https://wa.me/351966232280?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20serviços." class="wafl" target="_blank" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
+<!-- SITE CHAT (n8n). Endpoint: workflow "ITwithUs - chatbot do site" -->
+<div id="itw-chat-root" data-endpoint="https://n8n.itwithus.com/webhook/5031c979-98e1-4898-a0fd-89b21d5bcd26/chat" data-assets="/chat/2.4.2/">
+  <button id="itw-chat-open" class="wafl" type="button" aria-expanded="false" aria-controls="itw-chat-panel" aria-label="Chat">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.5 1.2 4.7 3.2 6.3L4.4 21.6c-.1.4.3.7.7.5l4.1-2.2c.9.2 1.8.3 2.8.3 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>
+  </button>
+  <div id="itw-chat-panel" role="dialog" aria-label="Chat ITwithUs" hidden>
+    <button id="itw-chat-close" type="button" aria-label="Close">&times;</button>
+    <div id="itw-chat-body"></div>
+    <a class="itw-chat-wa" href="https://wa.me/351966232280?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20serviços." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span data-lang="en">Talk on WhatsApp</span><span data-lang="pt">Falar no WhatsApp</span>
+    </a>
+  </div>
+</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -945,6 +973,43 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   const el=document.getElementById(id);
   if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
 }));
+</script>
+<script>
+/* ═══════════════════ SITE CHAT ═══════════════════
+   @n8n/chat 2.4.2, self-hosted in /chat/2.4.2/ (~500 KB gzipped), loaded only when the visitor opens the chat. */
+(function(){
+  var root=document.getElementById('itw-chat-root');if(!root)return;
+  var openBtn=document.getElementById('itw-chat-open'),closeBtn=document.getElementById('itw-chat-close'),panel=document.getElementById('itw-chat-panel'),body=document.getElementById('itw-chat-body');
+  var assets=root.dataset.assets,state='idle';
+  function isPt(){return document.body.classList.contains('pt')}
+  var T={
+    pt:{title:'ITwithUs',subtitle:'Assistente automático. Respondemos 24h.',placeholder:'Escreva a sua mensagem…',close:'Fechar',
+        hello:['Olá! Sou o assistente da ITwithUs.','Posso explicar como a IA pode ajudar o seu negócio ou marcar a auditoria gratuita. Não partilhe dados sensíveis nesta conversa.'],
+        err:'O chat não está disponível neste momento. Use o botão "Falar no WhatsApp" abaixo ou escreva para <a href="mailto:hello@itwithus.com">hello@itwithus.com</a>.'},
+    en:{title:'ITwithUs',subtitle:'Automated assistant. We answer 24/7.',placeholder:'Type your message…',close:'Close',
+        hello:['Hi! I\u2019m the ITwithUs assistant.','I can explain how AI can help your business or book the free audit. Please don\u2019t share sensitive data in this chat.'],
+        err:'The chat isn\u2019t available right now. Use the "Talk on WhatsApp" button below or email <a href="mailto:hello@itwithus.com">hello@itwithus.com</a>.'}
+  };
+  function showError(){body.innerHTML='<p class="itw-chat-err">'+T[isPt()?'pt':'en'].err+'</p>'}
+  function load(){
+    state='loading';var t=T[isPt()?'pt':'en'];
+    var css=document.createElement('link');css.rel='stylesheet';css.href=assets+'style.css';document.head.appendChild(css);
+    var js=document.createElement('script');js.src=assets+'chat.bundle.umd.js';
+    js.onload=function(){
+      try{
+        window.N8nChat.createChat({webhookUrl:root.dataset.endpoint,target:'#itw-chat-body',mode:'fullscreen',loadPreviousSession:false,showWelcomeScreen:false,enableStreaming:true,defaultLanguage:'en',initialMessages:t.hello,
+          i18n:{en:{title:t.title,subtitle:t.subtitle,footer:'',getStarted:'',inputPlaceholder:t.placeholder,closeButtonTooltip:t.close}}});
+        state='ready';
+      }catch(e){state='failed';showError()}
+    };
+    js.onerror=function(){state='failed';showError()};
+    document.body.appendChild(js);
+  }
+  function open(){closeBtn.setAttribute('aria-label',isPt()?'Fechar':'Close');panel.hidden=false;openBtn.setAttribute('aria-expanded','true');if(state==='idle')load();closeBtn.focus()}
+  function close(){panel.hidden=true;openBtn.setAttribute('aria-expanded','false');openBtn.focus()}
+  openBtn.addEventListener('click',open);closeBtn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close()});
+})();
 </script>
 </body>
 </html>
